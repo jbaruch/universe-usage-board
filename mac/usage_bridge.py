@@ -20,13 +20,12 @@ MAX_RESPONSE_BYTES = 262144
 PREFIX = '@USAGE1 '
 LABELS = {
     'session': 'Session', 'weekly': 'Weekly', 'premiumCredits': 'Credits',
-    'geminiSession': 'Gemini session', 'nonGeminiSession': 'Claude session',
-    'geminiWeekly': 'Gemini weekly', 'nonGeminiWeekly': 'Claude weekly',
+    'geminiSession': 'Gemini session', 'geminiWeekly': 'Gemini weekly',
     'credits': 'Credits left', 'creditValue': 'Credit value',
     'rateLimitResets': 'Resets left', 'extraUsage': 'Extra usage',
     'totalUsage': 'Plan usage', 'sonnet': 'Sonnet weekly', 'fable': 'Fable weekly',
 }
-PRIORITY = ['weekly', 'premiumCredits', 'session', 'totalUsage', 'geminiSession']
+PRIORITY = ['weekly', 'premiumCredits', 'session', 'totalUsage', 'geminiSession', 'geminiWeekly']
 
 
 def epoch(value):

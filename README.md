@@ -25,7 +25,7 @@ Displayed percentages are rounded to whole numbers; the color bands use those sa
 
 Each tile shows the provider logo and the account's username or nickname. When OpenUsage supplies an email address, the grid uses the part before `@`. Accounts without a label show the provider name. The details view shows the account name from OpenUsage.
 
-With one account each for Claude, Codex, Grok, Copilot, and Antigravity, the board shows six gauges, including separate Antigravity Gemini and Claude gauges. Additional accounts can fill more pages.
+With one account each for Claude, Codex, Grok, Copilot, and Antigravity, the board shows five gauges; the Antigravity gauge tracks its Gemini quota, the only one Antigravity still reports. Additional accounts can fill more pages.
 
 **Claude combines two rings:** weekly on the outside, five-hour session on the inside. The top reset countdown corresponds to the outer ring; the bottom corresponds to the inner ring. Countdown units are `d` days, `h` hours, and `m` minutes: `1.1d` is about 26 hours, and `1h07` is one hour and seven minutes. The W/S percentage labels identify weekly/session remaining allowance and each match their ring's green, yellow, or red status color.
 

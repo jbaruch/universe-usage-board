@@ -22,8 +22,7 @@ demo = {'v': 1, 'at': AT, 'providers': [
     provider('claude', 'Claude · studio@home.example', [metric('weekly', 'Weekly', 28, 172800)], 'personal'),
     provider('codex', 'ChatGPT · alex@work.example', [metric('weekly', 'Weekly', 100, 388800)], 'work'),
     provider('copilot', 'Copilot · alex-codes', [metric('premiumCredits', 'Credits', 35, 172800)], 'work'),
-    provider('antigravity', 'Antigravity · alex@work.example', [metric('geminiSession', 'Gemini session', 25, 8100),
-                                                              metric('nonGeminiSession', 'Claude session', 54, 5340)], 'work'),
+    provider('antigravity', 'Antigravity · alex@work.example', [metric('geminiSession', 'Gemini session', 25, 8100)], 'work'),
     provider('grok', 'Grok · project-user', [metric('weekly', 'Weekly', 63, 129600)], 'work'),
 ]}
 

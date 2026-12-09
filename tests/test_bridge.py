@@ -35,6 +35,12 @@ class UsageTests(unittest.TestCase):
                                enabled=['claude', 'codex'], order=['codex', 'claude'])['providers']
         self.assertEqual([card['id'] for card in cards], ['codex', 'claude'])
 
+    def test_antigravity_gemini_quota_is_primary(self):
+        quota = {'kind': 'consumption', 'used': 40, 'limit': 100}
+        card = self.normalize({'antigravity': {'resources': {'extraUsage': quota, 'geminiWeekly': quota}}})['providers'][0]
+        self.assertEqual([metric['key'] for metric in card['metrics']], ['geminiWeekly', 'extraUsage'])
+        self.assertEqual(card['metrics'][0]['label'], 'Gemini weekly')
+
     def test_multiple_accounts_remain_separate(self):
         self.assertEqual(len(self.normalize({'codex@one': provider(), 'codex@two': provider()}, enabled=['codex'])['providers']), 2)
 
