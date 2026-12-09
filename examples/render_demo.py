@@ -19,7 +19,8 @@ def provider(family, name, metrics, account=None):
 demo = {'v': 1, 'at': AT, 'providers': [
     provider('claude', 'Claude · alex@work.example', [metric('weekly', 'Weekly', 84, 97200),
                                                      metric('session', 'Session', 14, 4020)], 'work'),
-    provider('claude', 'Claude · studio@home.example', [metric('weekly', 'Weekly', 28, 172800)], 'personal'),
+    provider('claude', 'Claude · studio@home.example', [metric('weekly', 'Weekly', 28, 172800),
+                                                       metric('fable', 'Fable weekly', 61, 172800)], 'personal'),
     provider('codex', 'ChatGPT · alex@work.example', [metric('weekly', 'Weekly', 100, 388800)], 'work'),
     provider('copilot', 'Copilot · alex-codes', [metric('premiumCredits', 'Credits', 35, 172800)], 'work'),
     provider('antigravity', 'Antigravity · alex@work.example', [metric('geminiSession', 'Gemini session', 25, 8100)], 'work'),

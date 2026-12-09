@@ -27,7 +27,7 @@ Each tile shows the provider logo and the account's username or nickname. When O
 
 With one account each for Claude, Codex, Grok, Copilot, and Antigravity, the board shows five gauges; the Antigravity gauge tracks its Gemini quota, the only one Antigravity still reports. Additional accounts can fill more pages.
 
-**Claude accounts with a five-hour session limit combine two rings:** weekly on the outside, session on the inside. The top reset countdown corresponds to the outer ring; the bottom corresponds to the inner ring. The W/S percentage labels identify weekly/session remaining allowance and each match their ring's green, yellow, or red status color. Claude accounts without a session limit, like the second tile above, show a single weekly ring like every other provider.
+**Claude combines two rings:** weekly on the outside, and on the inside the five-hour session if the account has one, otherwise the Fable weekly quota. In the screenshot above, the first Claude tile shows a session ring and the second shows a Fable ring. The top reset countdown corresponds to the outer ring; the bottom corresponds to the inner ring. The W/S/F percentage labels identify weekly, session, or Fable remaining allowance, and each matches its ring's green, yellow, or red status color. A Claude account with neither inner quota shows a single weekly ring like every other provider.
 
 Countdown units are `d` days, `h` hours, and `m` minutes: `1.1d` is about 26 hours, and `1h07` is one hour and seven minutes.
 

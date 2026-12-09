@@ -3,8 +3,8 @@
 Tested on a physical GitHub Universe 2026 Badger 2350 with MicroPython 1.29.0-preview, firmware build 2026-10-13.
 
 - Rendered and inspected actual 320×240 framebuffers for the matrix, enlarged metrics, waiting, and stale states.
-- Checked combined Claude weekly/session rings and the single Antigravity Gemini gauge.
-- Captured a 320×240 hardware framebuffer showing provider logos, two distinct Claude usernames, and the single Antigravity Gemini gauge with synthetic data.
+- Checked combined Claude weekly/session and weekly/Fable rings and the single Antigravity Gemini gauge.
+- Captured a 320×240 hardware framebuffer showing provider logos, two distinct Claude usernames (one with a session ring, one with a Fable ring), and the single Antigravity Gemini gauge with synthetic data.
 - Checked empty/full remaining-allowance endpoints and green/yellow/red boundaries.
 - Injected logical button events on the device to check navigation, detail selection, return to matrix, and launcher exit.
 - Read back the 80% backlight setting.
