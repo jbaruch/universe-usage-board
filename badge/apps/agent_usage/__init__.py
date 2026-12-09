@@ -187,12 +187,9 @@ def gauge_tiles():
             return next((m for key in keys for m in meters if m.get('key') == key), None)
         if card.get('family') == 'claude':
             weekly, session = find('weekly'), find('session')
-            tiles.append((card, weekly or session, session if weekly else None, ''))
-        elif card.get('family') == 'antigravity':
-            tiles.append((card, find('geminiSession', 'geminiWeekly'), None, 'Gemini'))
-            tiles.append((card, find('nonGeminiSession', 'nonGeminiWeekly'), None, 'Claude'))
+            tiles.append((card, weekly or session, session if weekly else None))
         else:
-            tiles.append((card, meters[0] if meters else None, None, ''))
+            tiles.append((card, meters[0] if meters else None, None))
     return tiles
 
 
@@ -231,7 +228,7 @@ def tile_header(card, x, y):
 
 def overview(tiles):
     page = selected // 6
-    for index, (card, metric, secondary, variant) in enumerate(tiles[page * 6:page * 6 + 6], page * 6):
+    for index, (card, metric, secondary) in enumerate(tiles[page * 6:page * 6 + 6], page * 6):
         slot = index % 6
         x = 4 + (slot % 3) * 105
         y = 22 + (slot // 3) * 105
@@ -244,8 +241,6 @@ def overview(tiles):
             box(x + 101, y, 1, 102, WHITE)
         tile_header(card, x + 5, y + 2)
         cx, cy = x + 51, y + 62
-        if variant:
-            centered(variant, cx, y + 14, MUTED, font.sins)
         state = status(card)
         if secondary is not None and metric is not None and state != 'SIGN IN':
             cy = y + 67
@@ -368,11 +363,11 @@ def update():
                 detail = False
             else:
                 detail = True
-                card, metric, _, _ = tiles[selected]
+                card, metric, _ = tiles[selected]
                 metric_page = card['metrics'].index(metric) if metric is not None else 0
         if badge.pressed(BUTTON_LEFT) or badge.pressed(BUTTON_RIGHT):
             selected = (selected + (-1 if badge.pressed(BUTTON_LEFT) else 1)) % len(tiles)
-            card, metric, _, _ = tiles[selected]
+            card, metric, _ = tiles[selected]
             metric_page = card['metrics'].index(metric) if metric is not None else 0
         if detail:
             metrics = tiles[selected][0]['metrics']

@@ -3,13 +3,13 @@
 Tested on a physical GitHub Universe 2026 Badger 2350 with MicroPython 1.29.0-preview, firmware build 2026-10-13.
 
 - Rendered and inspected actual 320×240 framebuffers for the matrix, enlarged metrics, waiting, and stale states.
-- Checked combined Claude weekly/session rings and separate Antigravity Gemini/Claude resource selection.
-- Captured a 320×240 hardware framebuffer showing provider logos, two distinct Claude usernames, and the separate Antigravity labels with synthetic data.
+- Checked combined Claude weekly/session rings and the single Antigravity Gemini gauge.
+- Captured a 320×240 hardware framebuffer showing provider logos, two distinct Claude usernames, and the single Antigravity Gemini gauge with synthetic data.
 - Checked empty/full remaining-allowance endpoints and green/yellow/red boundaries.
 - Injected logical button events on the device to check navigation, detail selection, return to matrix, and launcher exit.
 - Read back the 80% backlight setting.
 - Rebooted into the installed startup app and verified live USB READY/ACK updates from the Mac helper.
-- Verified that the updated bridge reads all six accounts from OpenUsage 0.8.1-beta.2 in dashboard order and receives a USB acknowledgement from the badge.
+- Verified that the updated bridge reads all six accounts from OpenUsage 0.8.1-beta.3 in dashboard order and receives a USB acknowledgement from the badge. Antigravity now reports only its Gemini quota, so six accounts fill exactly one page.
 - Static app validation passed using the official Universe 2026 skill.
 
 The automated suite checks normalization, missing/error/stale readings, provider filtering/order, multiple accounts, balance semantics, invalid numeric values, credential-field exclusion, portable helper configuration, and deployment/backup/restore guards.
