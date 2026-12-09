@@ -27,7 +27,9 @@ Each tile shows the provider logo and the account's username or nickname. When O
 
 With one account each for Claude, Codex, Grok, Copilot, and Antigravity, the board shows five gauges; the Antigravity gauge tracks its Gemini quota, the only one Antigravity still reports. Additional accounts can fill more pages.
 
-**Claude combines two rings:** weekly on the outside, five-hour session on the inside. The top reset countdown corresponds to the outer ring; the bottom corresponds to the inner ring. Countdown units are `d` days, `h` hours, and `m` minutes: `1.1d` is about 26 hours, and `1h07` is one hour and seven minutes. The W/S percentage labels identify weekly/session remaining allowance and each match their ring's green, yellow, or red status color.
+**Claude accounts with a five-hour session limit combine two rings:** weekly on the outside, session on the inside. The top reset countdown corresponds to the outer ring; the bottom corresponds to the inner ring. The W/S percentage labels identify weekly/session remaining allowance and each match their ring's green, yellow, or red status color. Claude accounts without a session limit, like the second tile above, show a single weekly ring like every other provider.
+
+Countdown units are `d` days, `h` hours, and `m` minutes: `1.1d` is about 26 hours, and `1h07` is one hour and seven minutes.
 
 The badge boots directly into the board, stays at 80% brightness while USB-powered, and sleeps after two seconds without USB power. No Wi-Fi setup, NAS, or firmware flashing is required.
 
