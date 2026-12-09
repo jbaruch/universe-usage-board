@@ -186,8 +186,9 @@ def gauge_tiles():
         def find(*keys):
             return next((m for key in keys for m in meters if m.get('key') == key), None)
         if card.get('family') == 'claude':
-            weekly, session = find('weekly'), find('session')
-            tiles.append((card, weekly or session, session if weekly else None))
+            # Inner ring: the five-hour session where the plan has one, otherwise Fable weekly.
+            weekly, inner = find('weekly'), find('session', 'fable')
+            tiles.append((card, weekly or inner, inner if weekly else None))
         else:
             tiles.append((card, meters[0] if meters else None, None))
     return tiles
@@ -247,22 +248,23 @@ def overview(tiles):
             outer_ink = meter_ink(metric, state != 'LIVE')
             inner_ink = meter_ink(secondary, state != 'LIVE')
             weekly_label = 'W %d%%' % round(percentage(metric))
-            session_label = 'S %d%%' % round(percentage(secondary))
+            inner_label = '%s %d%%' % ('S' if secondary.get('key') == 'session' else 'F',
+                                       round(percentage(secondary)))
             screen.font = font.sins
             weekly_width, _ = screen.measure_text(weekly_label)
-            session_width, _ = screen.measure_text(session_label)
-            label_x = cx - (weekly_width + 8 + session_width) / 2
+            inner_width, _ = screen.measure_text(inner_label)
+            label_x = cx - (weekly_width + 8 + inner_width) / 2
             text(weekly_label, label_x, y + 18, outer_ink)
-            text(session_label, label_x + weekly_width + 8, y + 18, inner_ink)
+            text(inner_label, label_x + weekly_width + 8, y + 18, inner_ink)
             arc(cx, cy, 29, 34, 100, TRACK)
             arc(cx, cy, 21, 26, 100, TRACK)
             arc(cx, cy, 29, 34, percentage(metric), outer_ink)
             arc(cx, cy, 21, 26, percentage(secondary), inner_ink)
             weekly_reset = metric.get('reset', 0) - now()
-            session_reset = secondary.get('reset', 0) - now()
+            inner_reset = secondary.get('reset', 0) - now()
             centered(compact_duration(weekly_reset) if weekly_reset > 0 else '--',
                      cx, cy - 12, WHITE if state == 'LIVE' else MUTED, font.nope)
-            centered(compact_duration(session_reset) if session_reset > 0 else '--',
+            centered(compact_duration(inner_reset) if inner_reset > 0 else '--',
                      cx, cy + 3, WHITE if state == 'LIVE' else MUTED, font.nope)
             if state != 'LIVE':
                 centered('STALE', cx, cy + 13, AMBER, font.sins)
